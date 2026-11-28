@@ -1,0 +1,5 @@
+workload,strategy,requests,allocated,failed,ext_frag_failures,success_rate_pct,avg_utilisation_pct,peak_utilisation_pct,avg_external_frag_pct,max_external_frag_pct,final_internal_frag_kb,avg_internal_frag_kb,avg_holes,final_holes,final_largest_hole_kb,avg_holes_examined,compactions,kb_moved,runtime_ms
+Random large (seed 2024),First Fit,500,331,169,166,66.2,72.58,92.94,61.68,83.82,0,0.0,8.5,12,297,6.13,0,0,26.073
+Random large (seed 2024),Best Fit,500,321,179,158,64.2,74.52,96.68,57.2,80.28,0,0.0,8.13,9,153,7.97,0,0,25.014
+Random large (seed 2024),Worst Fit,500,311,189,185,62.2,67.08,91.85,71.59,87.69,0,0.0,7.89,8,174,7.8,0,0,24.48
+Random large (seed 2024),Next Fit,500,315,185,181,63.0,71.09,91.94,65.37,84.93,0,0.0,8.29,13,206,4.92,0,0,27.931

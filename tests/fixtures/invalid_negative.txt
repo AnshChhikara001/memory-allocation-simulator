@@ -1,0 +1,3 @@
+NAME bad size
+MEMORY 1024
+ALLOC P1 -50

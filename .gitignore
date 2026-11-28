@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+logs/*.log*
+.DS_Store
+results/system_workload.txt
+data/random_custom.txt

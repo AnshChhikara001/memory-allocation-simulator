@@ -1,0 +1,5 @@
+workload,strategy,requests,allocated,failed,ext_frag_failures,success_rate_pct,avg_utilisation_pct,peak_utilisation_pct,avg_external_frag_pct,max_external_frag_pct,final_internal_frag_kb,avg_internal_frag_kb,avg_holes,final_holes,final_largest_hole_kb,avg_holes_examined,compactions,kb_moved,runtime_ms
+Dynamic mixed,First Fit,24,22,2,2,91.67,52.68,81.93,40.35,75.6,0,0.0,3.63,4,198,1.96,0,0,0.931
+Dynamic mixed,Best Fit,24,22,2,1,91.67,55.04,92.29,36.66,75.6,0,0.0,3.83,4,118,3.5,0,0,0.836
+Dynamic mixed,Worst Fit,24,21,3,3,87.5,52.25,81.93,47.18,75.95,0,0.0,3.57,5,218,3.29,0,0,0.817
+Dynamic mixed,Next Fit,24,21,3,3,87.5,52.25,81.93,45.59,75.6,0,0.0,3.63,5,258,1.71,0,0,0.825

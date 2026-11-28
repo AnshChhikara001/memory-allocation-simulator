@@ -1,0 +1,5 @@
+workload,strategy,requests,allocated,failed,ext_frag_failures,success_rate_pct,avg_utilisation_pct,peak_utilisation_pct,avg_external_frag_pct,max_external_frag_pct,final_internal_frag_kb,avg_internal_frag_kb,avg_holes,final_holes,final_largest_hole_kb,avg_holes_examined,compactions,kb_moved,runtime_ms
+Random small requests unit 16 (seed 11),First Fit,200,187,13,11,93.5,53.1,86.87,45.75,83.33,157,114.36,5.48,8,80,2.88,0,0,9.957
+Random small requests unit 16 (seed 11),Best Fit,200,186,14,13,93.0,52.87,83.79,42.53,82.35,166,116.21,5.16,7,128,4.25,0,0,10.041
+Random small requests unit 16 (seed 11),Worst Fit,200,178,22,22,89.0,48.63,79.59,61.49,88.57,157,110.04,6.55,10,80,6.41,0,0,9.91
+Random small requests unit 16 (seed 11),Next Fit,200,177,23,21,88.5,53.0,83.84,56.56,87.1,166,117.55,6.86,11,96,2.59,0,0,10.037

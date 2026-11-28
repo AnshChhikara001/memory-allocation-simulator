@@ -1,0 +1,5 @@
+strategy,success_rate_pct_mean,success_rate_pct_std,avg_utilisation_pct_mean,avg_utilisation_pct_std,avg_external_frag_pct_mean,avg_external_frag_pct_std,ext_frag_failures_mean,ext_frag_failures_std,avg_holes_examined_mean,avg_holes_examined_std,compactions_mean,compactions_std
+First Fit,95.0667,1.0972,54.6200,4.0183,43.3290,4.0488,19.6667,4.3995,2.9393,0.2506,0.0000,0.0000
+Best Fit,95.6167,1.0680,55.6217,4.1298,40.5443,3.6253,17.3000,4.3062,4.7943,0.4430,0.0000,0.0000
+Worst Fit,92.6417,1.5461,52.0410,3.5188,57.9070,4.1232,29.4000,6.2054,4.7263,0.4395,0.0000,0.0000
+Next Fit,94.4667,1.0119,53.8670,3.7920,50.8513,4.0138,22.0333,4.0372,1.8530,0.1428,0.0000,0.0000

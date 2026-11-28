@@ -1,0 +1,352 @@
+Workload : Random small (seed 7)
+Strategy : Best Fit
+Mode     : dynamic   Total memory: 1024 KB
+
+step  event              result      addr exam   free holes largest   ext%  util%   int
+---------------------------------------------------------------------------------------
+   1  ALLOC P1 102       ok             0    1    922     1     922   0.00   9.96     0
+      |AAAAAA..........................................................|
+       A=P1
+   2  ALLOC P2 121       ok           102    1    801     1     801   0.00  21.78     0
+      |AAAAAABBBBBBBB..................................................|
+       A=P1  B=P2
+   3  ALLOC P3 38        ok           223    1    763     1     763   0.00  25.49     0
+      |AAAAAABBBBBBBBCC................................................|
+       A=P1  B=P2  C=P3
+   4  ALLOC P4 44        ok           261    1    719     1     719   0.00  29.79     0
+      |AAAAAABBBBBBBBCCDDD.............................................|
+       A=P1  B=P2  C=P3  D=P4
+   5  FREE P1            freed          0    0    821     2     719  12.42  19.82     0
+      |......AAAAAAAABBCCC.............................................|
+       A=P2  B=P3  C=P4
+   6  ALLOC P5 74        ok             0    2    747     2     719   3.75  27.05     0
+      |AAAAA..BBBBBBBBCCDDD............................................|
+       A=P5  B=P2  C=P3  D=P4
+   7  FREE P5            freed          0    0    821     2     719  12.42  19.82     0
+      |......AAAAAAAABBCCC.............................................|
+       A=P2  B=P3  C=P4
+   8  ALLOC P6 81        ok             0    2    740     2     719   2.84  27.73     0
+      |AAAAA.BBBBBBBBCCDDD.............................................|
+       A=P6  B=P2  C=P3  D=P4
+   9  FREE P6            freed          0    0    821     2     719  12.42  19.82     0
+      |......AAAAAAAABBCCC.............................................|
+       A=P2  B=P3  C=P4
+  10  FREE P4            freed        261    0    865     2     763  11.79  15.53     0
+      |......AAAAAAAABB................................................|
+       A=P2  B=P3
+  11  FREE P2            freed        102    0    986     2     763  22.62   3.71     0
+      |..............AA................................................|
+       A=P3
+  12  ALLOC P7 169       ok             0    2    817     2     763   6.61  20.21     0
+      |AAAAAAAAAAA...BB................................................|
+       A=P7  B=P3
+  13  ALLOC P8 167       ok           261    2    650     2     596   8.31  36.52     0
+      |AAAAAAAAAAA...BBCCCCCCCCCC......................................|
+       A=P7  B=P3  C=P8
+  14  ALLOC P9 32        ok           169    2    618     2     596   3.56  39.65     0
+      |AAAAAAAAAAABB.CCDDDDDDDDDD......................................|
+       A=P7  B=P9  C=P3  D=P8
+  15  ALLOC P10 31       ok           428    2    587     2     565   3.75  42.68     0
+      |AAAAAAAAAAABB.CCDDDDDDDDDDEE....................................|
+       A=P7  B=P9  C=P3  D=P8  E=P10
+  16  ALLOC P11 54       ok           459    2    533     2     511   4.13  47.95     0
+      |AAAAAAAAAAABB.CCDDDDDDDDDDEEFFF.................................|
+       A=P7  B=P9  C=P3  D=P8  E=P10  F=P11
+  17  FREE P7            freed          0    0    702     3     511  27.21  31.45     0
+      |...........AA.BBCCCCCCCCCCDDEEE.................................|
+       A=P9  B=P3  C=P8  D=P10  E=P11
+  18  ALLOC P12 166      ok             0    3    536     3     511   4.66  47.66     0
+      |AAAAAAAAAA.BB.CCDDDDDDDDDDEEFFF.................................|
+       A=P12  B=P9  C=P3  D=P8  E=P10  F=P11
+  19  FREE P12           freed          0    0    702     3     511  27.21  31.45     0
+      |...........AA.BBCCCCCCCCCCDDEEE.................................|
+       A=P9  B=P3  C=P8  D=P10  E=P11
+  20  FREE P11           freed        459    0    756     3     565  25.26  26.17     0
+      |...........AA.BBCCCCCCCCCCDD....................................|
+       A=P9  B=P3  C=P8  D=P10
+  21  ALLOC P13 68       ok             0    3    688     3     565  17.88  32.81     0
+      |AAAA......BB.CCDDDDDDDDDDEE.....................................|
+       A=P13  B=P9  C=P3  D=P8  E=P10
+  22  FREE P13           freed          0    0    756     3     565  25.26  26.17     0
+      |...........AA.BBCCCCCCCCCCDD....................................|
+       A=P9  B=P3  C=P8  D=P10
+  23  ALLOC P14 164      ok             0    3    592     3     565   4.56  42.19     0
+      |AAAAAAAAAA.BB.CCDDDDDDDDDDEE....................................|
+       A=P14  B=P9  C=P3  D=P8  E=P10
+  24  FREE P8            freed        261    0    759     4     565  25.56  25.88     0
+      |AAAAAAAAAA.BB.CC..........DD....................................|
+       A=P14  B=P9  C=P3  D=P10
+  25  ALLOC P15 156      ok           261    4    603     4     565   6.30  41.11     0
+      |AAAAAAAAAA.BB.CCDDDDDDDDDD.EE...................................|
+       A=P14  B=P9  C=P3  D=P15  E=P10
+  26  ALLOC P16 100      ok           459    4    503     4     465   7.55  50.88     0
+      |AAAAAAAAAA.BB.CCDDDDDDDDDD.EEFFFFFF.............................|
+       A=P14  B=P9  C=P3  D=P15  E=P10  F=P16
+  27  ALLOC P17 136      ok           559    4    367     4     329  10.35  64.16     0
+      |AAAAAAAAAA.BB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGG.....................|
+       A=P14  B=P9  C=P3  D=P15  E=P10  F=P16  G=P17
+  28  FREE P9            freed        169    0    399     3     329  17.54  61.04     0
+      |AAAAAAAAAA....BBCCCCCCCCCC.DDEEEEEEFFFFFFFF.....................|
+       A=P14  B=P3  C=P15  D=P10  E=P16  F=P17
+  29  ALLOC P18 82       ok           695    3    317     3     247  22.08  69.04     0
+      |AAAAAAAAAA....BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGGGGG................|
+       A=P14  B=P3  C=P15  D=P10  E=P16  F=P17  G=P18
+  30  FREE P14           freed          0    0    481     3     247  48.65  53.03     0
+      |..............AABBBBBBBBBB.CCDDDDDDEEEEEEEEFFFFF................|
+       A=P3  B=P15  C=P10  D=P16  E=P17  F=P18
+  31  ALLOC P19 107      ok             0    3    374     3     247  33.96  63.48     0
+      |AAAAAAA.......BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGGGGG................|
+       A=P19  B=P3  C=P15  D=P10  E=P16  F=P17  G=P18
+  32  ALLOC P20 93       ok           107    3    281     3     247  12.10  72.56     0
+      |AAAAAAABBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHHHHH................|
+       A=P19  B=P20  C=P3  D=P15  E=P10  F=P16  G=P17  H=P18
+  33  ALLOC P21 38       ok           777    3    243     3     209  13.99  76.27     0
+      |AAAAAAABBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHHHHHII..............|
+       A=P19  B=P20  C=P3  D=P15  E=P10  F=P16  G=P17  H=P18  I=P21
+  34  FREE P19           freed          0    0    350     4     209  40.29  65.82     0
+      |.......AAAAAA.BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGGGGGHH..............|
+       A=P20  B=P3  C=P15  D=P10  E=P16  F=P17  G=P18  H=P21
+  35  FREE P18           freed        695    0    432     5     209  51.62  57.81     0
+      |.......AAAAAA.BBCCCCCCCCCC.DDEEEEEEFFFFFFFF.....GG..............|
+       A=P20  B=P3  C=P15  D=P10  E=P16  F=P17  G=P21
+  36  FREE P16           freed        459    0    532     6     209  60.71  48.05     0
+      |.......AAAAAA.BBCCCCCCCCCC.DD......EEEEEEEE.....FF..............|
+       A=P20  B=P3  C=P15  D=P10  E=P17  F=P21
+  37  ALLOC P22 39       ok           695    6    493     6     209  57.61  51.86     0
+      |.......AAAAAA.BBCCCCCCCCCC.DD......EEEEEEEEFF...GG..............|
+       A=P20  B=P3  C=P15  D=P10  E=P17  F=P22  G=P21
+  38  ALLOC P23 166      ok           815    6    327     6     107  67.28  68.07     0
+      |.......AAAAAA.BBCCCCCCCCCC.DD......EEEEEEEEFF...GGHHHHHHHHHH....|
+       A=P20  B=P3  C=P15  D=P10  E=P17  F=P22  G=P21  H=P23
+  39  ALLOC P24 100      ok           459    4    227     5     107  52.86  77.83     0
+      |.......AAAAAA.BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGG...HHIIIIIIIIII....|
+       A=P20  B=P3  C=P15  D=P10  E=P24  F=P17  G=P22  H=P21  I=P23
+  40  FREE P21           freed        777    0    265     5     107  59.62  74.12     0
+      |.......AAAAAA.BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGG.....HHHHHHHHHH....|
+       A=P20  B=P3  C=P15  D=P10  E=P24  F=P17  G=P22  H=P23
+  41  ALLOC P25 168      FAIL-ext       -    5    265     5     107  59.62  74.12     0
+      |.......AAAAAA.BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGG.....HHHHHHHHHH....|
+       A=P20  B=P3  C=P15  D=P10  E=P24  F=P17  G=P22  H=P23
+  42  ALLOC P26 37       ok           981    5    228     5     107  53.07  77.73     0
+      |.......AAAAAA.BBCCCCCCCCCC.DDEEEEEEFFFFFFFFGG.....HHHHHHHHHHII..|
+       A=P20  B=P3  C=P15  D=P10  E=P24  F=P17  G=P22  H=P23  I=P26
+  43  ALLOC P27 89       ok             0    5    139     5      81  41.73  86.43     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHH.....IIIIIIIIIIJJ..|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P23  J=P26
+  44  ALLOC P28 36       ok           734    5    103     5      45  56.31  89.94     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHHII...JJJJJJJJJJKK..|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P28  J=P23  K=P26
+  45  FREE P28           freed        734    0    139     5      81  41.73  86.43     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHH.....IIIIIIIIIIJJ..|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P23  J=P26
+  46  FREE P26           freed        981    0    176     5      81  53.98  82.81     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHH.....IIIIIIIIII....|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P23
+  47  ALLOC P29 134      FAIL-ext       -    5    176     5      81  53.98  82.81     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHH.....IIIIIIIIII....|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P23
+  48  FREE P23           freed        815    0    342     4     290  15.20  66.60     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHH...................|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22
+  49  ALLOC P30 108      ok           734    4    234     4     182  22.22  77.15     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHHIIIIIII............|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P30
+  50  FREE P25           skip           -    0    234     4     182  22.22  77.15     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHHIIIIIII............|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22  I=P30
+  51  FREE P30           freed        734    0    342     4     290  15.20  66.60     0
+      |AAAAAA.BBBBBB.CCDDDDDDDDDD.EEFFFFFFGGGGGGGGHH...................|
+       A=P27  B=P20  C=P3  D=P15  E=P10  F=P24  G=P17  H=P22
+  52  FREE P3            freed        223    0    380     4     290  23.68  62.89     0
+      |AAAAAA.BBBBBB....CCCCCCCCCC.DDEEEEEEFFFFFFFFGG..................|
+       A=P27  B=P20  C=P15  D=P10  E=P24  F=P17  G=P22
+  53  FREE P22           freed        695    0    419     4     329  21.48  59.08     0
+      |AAAAAA.BBBBBB....CCCCCCCCCC.DDEEEEEEFFFFFFFF....................|
+       A=P27  B=P20  C=P15  D=P10  E=P24  F=P17
+  54  FREE P15           freed        261    0    575     3     329  42.78  43.85     0
+      |AAAAAA.BBBBBB..............CCDDDDDDEEEEEEEE.....................|
+       A=P27  B=P20  C=P10  D=P24  E=P17
+  55  FREE P24           freed        459    0    675     4     329  51.26  34.08     0
+      |AAAAAA.BBBBBB..............CC......DDDDDDDD.....................|
+       A=P27  B=P20  C=P10  D=P17
+  56  FREE P27           freed          0    0    764     4     329  56.94  25.39     0
+      |.......AAAAAA..............BB......CCCCCCCC.....................|
+       A=P20  B=P10  C=P17
+  57  ALLOC P31 91       ok           459    4    673     4     329  51.11  34.28     0
+      |.......AAAAAA..............BBCCCCCC.DDDDDDDD....................|
+       A=P20  B=P10  C=P31  D=P17
+  58  ALLOC P32 130      ok           200    4    543     4     329  39.41  46.97     0
+      |.......AAAAAABBBBBBBB......CCDDDDDD.EEEEEEEE....................|
+       A=P20  B=P32  C=P10  D=P31  E=P17
+  59  ALLOC P33 91       ok           330    4    452     4     329  27.21  55.86     0
+      |.......AAAAAABBBBBBBBCCCCCC.DDEEEEEE.FFFFFFFF...................|
+       A=P20  B=P32  C=P33  D=P10  E=P31  F=P17
+  60  ALLOC P34 111      ok           695    4    341     4     218  36.07  66.70     0
+      |.......AAAAAABBBBBBBBCCCCCC.DDEEEEEE.FFFFFFFFGGGGGGG............|
+       A=P20  B=P32  C=P33  D=P10  E=P31  F=P17  G=P34
+  61  ALLOC P35 117      ok           806    4    224     4     107  52.23  78.12     0
+      |.......AAAAAABBBBBBBBCCCCCC.DDEEEEEE.FFFFFFFFGGGGGGGHHHHHHH.....|
+       A=P20  B=P32  C=P33  D=P10  E=P31  F=P17  G=P34  H=P35
+  62  ALLOC P36 58       ok           923    4    166     4     107  35.54  83.79     0
+      |.......AAAAAABBBBBBBBCCCCCC.DDEEEEEE.FFFFFFFFGGGGGGGHHHHHHHIIII.|
+       A=P20  B=P32  C=P33  D=P10  E=P31  F=P17  G=P34  H=P35  I=P36
+  63  FREE P20           freed        107    0    259     4     200  22.78  74.71     0
+      |............AAAAAAAABBBBBB.CCDDDDDD.EEEEEEEEFFFFFFFGGGGGGGHHHH..|
+       A=P32  B=P33  C=P10  D=P31  E=P17  F=P34  G=P35  H=P36
+  64  FREE P31           freed        459    0    350     4     200  42.86  65.82     0
+      |............AAAAAAAABBBBBB.CC......DDDDDDDDEEEEEEEFFFFFFFGGGG...|
+       A=P32  B=P33  C=P10  D=P17  E=P34  F=P35  G=P36
+  65  FREE P29           skip           -    0    350     4     200  42.86  65.82     0
+      |............AAAAAAAABBBBBB.CC......DDDDDDDDEEEEEEEFFFFFFFGGGG...|
+       A=P32  B=P33  C=P10  D=P17  E=P34  F=P35  G=P36
+  66  FREE P10           freed        428    0    381     3     200  47.51  62.79     0
+      |............AAAAAAAABBBBBB.........CCCCCCCCDDDDDDDEEEEEEEFFFF...|
+       A=P32  B=P33  C=P17  D=P34  E=P35  F=P36
+  67  FREE P35           freed        806    0    498     4     200  59.84  51.37     0
+      |............AAAAAAAABBBBBB.........CCCCCCCCDDDDDDD.......EEEE...|
+       A=P32  B=P33  C=P17  D=P34  E=P36
+  68  FREE P36           freed        923    0    556     3     218  60.79  45.70     0
+      |............AAAAAAAABBBBBB.........CCCCCCCCDDDDDDD..............|
+       A=P32  B=P33  C=P17  D=P34
+  69  FREE P32           freed        200    0    686     3     330  51.90  33.01     0
+      |.....................AAAAAA.........BBBBBBBBCCCCCCC.............|
+       A=P33  B=P17  C=P34
+  70  ALLOC P37 151      ok           806    3    535     3     330  38.32  47.75     0
+      |.....................AAAAAA.........BBBBBBBBCCCCCCCDDDDDDDDD....|
+       A=P33  B=P17  C=P34  D=P37
+  71  ALLOC P38 33       ok           957    3    502     3     330  34.26  50.98     0
+      |.....................AAAAAA.........BBBBBBBBCCCCCCCDDDDDDDDDEE..|
+       A=P33  B=P17  C=P34  D=P37  E=P38
+  72  ALLOC P39 163      ok             0    3    339     3     167  50.74  66.89     0
+      |AAAAAAAAAA..........BBBBBB.........CCCCCCCCDDDDDDDEEEEEEEEEFF...|
+       A=P39  B=P33  C=P17  D=P34  E=P37  F=P38
+  73  FREE P37           freed        806    0    490     4     167  65.92  52.15     0
+      |AAAAAAAAAA..........BBBBBB.........CCCCCCCCDDDDDDD.........EE...|
+       A=P39  B=P33  C=P17  D=P34  E=P38
+  74  FREE P38           freed        957    0    523     3     218  58.32  48.93     0
+      |AAAAAAAAAA..........BBBBBB.........CCCCCCCCDDDDDDD..............|
+       A=P39  B=P33  C=P17  D=P34
+  75  ALLOC P40 35       ok           421    3    488     3     218  55.33  52.34     0
+      |AAAAAAAAAA..........BBBBBBCC......DDDDDDDDEEEEEEE...............|
+       A=P39  B=P33  C=P40  D=P17  E=P34
+  76  FREE P33           freed        330    0    579     3     258  55.44  43.46     0
+      |AAAAAAAAAA................BB......CCCCCCCCDDDDDDD...............|
+       A=P39  B=P40  C=P17  D=P34
+  77  ALLOC P41 48       ok           456    3    531     3     258  51.41  48.14     0
+      |AAAAAAAAAA................BBCCC...DDDDDDDDEEEEEEE...............|
+       A=P39  B=P40  C=P41  D=P17  E=P34
+  78  FREE P17           freed        559    0    667     3     258  61.32  34.86     0
+      |AAAAAAAAAA................BBCCC............DDDDDDD..............|
+       A=P39  B=P40  C=P41  D=P34
+  79  FREE P39           freed          0    0    830     3     421  49.28  18.95     0
+      |..........................AABBB............CCCCCCC..............|
+       A=P40  B=P41  C=P34
+  80  ALLOC P42 113      ok           504    3    717     3     421  41.28  29.98     0
+      |..........................AABBBCCCCCCC.....DDDDDDD..............|
+       A=P40  B=P41  C=P42  D=P34
+  81  ALLOC P43 38       ok           617    3    679     3     421  38.00  33.69     0
+      |..........................AABBBCCCCCCCDD..EEEEEEE...............|
+       A=P40  B=P41  C=P42  D=P43  E=P34
+  82  ALLOC P44 177      ok           806    3    502     3     421  16.14  50.98     0
+      |..........................AABBBCCCCCCCDD..EEEEEEEFFFFFFFFFFF....|
+       A=P40  B=P41  C=P42  D=P43  E=P34  F=P44
+  83  FREE P44           freed        806    0    679     3     421  38.00  33.69     0
+      |..........................AABBBCCCCCCCDD..EEEEEEE...............|
+       A=P40  B=P41  C=P42  D=P43  E=P34
+  84  FREE P41           freed        456    0    727     4     421  42.09  29.00     0
+      |..........................AA...BBBBBBBCC..DDDDDDD...............|
+       A=P40  B=P42  C=P43  D=P34
+  85  ALLOC P45 141      ok           806    4    586     4     421  28.16  42.77     0
+      |..........................AA...BBBBBBBCC..DDDDDDDEEEEEEEEE......|
+       A=P40  B=P42  C=P43  D=P34  E=P45
+  86  FREE P43           freed        617    0    624     4     421  32.53  39.06     0
+      |..........................AA...BBBBBBB.....CCCCCCCDDDDDDDDD.....|
+       A=P40  B=P42  C=P34  D=P45
+  87  ALLOC P46 139      ok             0    4    485     4     282  41.86  52.64     0
+      |AAAAAAAAA..................BB...CCCCCCC.....DDDDDDDEEEEEEEEE....|
+       A=P46  B=P40  C=P42  D=P34  E=P45
+  88  ALLOC P47 99       ok           139    4    386     4     183  52.59  62.30     0
+      |AAAAAAAAABBBBBB...........CC...DDDDDDD.....EEEEEEEFFFFFFFFF.....|
+       A=P46  B=P47  C=P40  D=P42  E=P34  F=P45
+  89  FREE P34           freed        695    0    497     4     189  61.97  51.46     0
+      |AAAAAAAAABBBBBB...........CC...DDDDDDD............EEEEEEEEE.....|
+       A=P46  B=P47  C=P40  D=P42  E=P45
+  90  ALLOC P48 87       ok           238    4    410     4     189  53.90  59.96     0
+      |AAAAAAAAABBBBBBCCCCC......DD...EEEEEEE............FFFFFFFFF.....|
+       A=P46  B=P47  C=P48  D=P40  E=P42  F=P45
+  91  ALLOC P49 61       ok           947    4    349     4     189  45.85  65.92     0
+      |AAAAAAAAABBBBBBCCCCC......DD...EEEEEEE............FFFFFFFFFGGGG.|
+       A=P46  B=P47  C=P48  D=P40  E=P42  F=P45  G=P49
+  92  ALLOC P50 72       ok           325    4    277     4     189  31.77  72.95     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EE...FFFFFFF............GGGGGGGGGHHHH.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P42  G=P45  H=P49
+  93  ALLOC P51 155      ok           617    4    122     4      48  60.66  88.09     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EE...FFFFFFFGGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P42  G=P51  H=P45  I=P49
+  94  FREE P51           freed        617    0    277     4     189  31.77  72.95     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EE...FFFFFFF............GGGGGGGGGHHHH.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P42  G=P45  H=P49
+  95  ALLOC P52 155      ok           617    4    122     4      48  60.66  88.09     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EE...FFFFFFFGGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P42  G=P52  H=P45  I=P49
+  96  FREE P42           freed        504    0    235     4     161  31.49  77.05     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EE..........FFFFFFFFFF..GGGGGGGGGHHHH.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P52  G=P45  H=P49
+  97  ALLOC P53 86       ok           456    4    149     4      75  49.66  85.45     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EEFFFFF.....GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P53  G=P52  H=P45  I=P49
+  98  ALLOC P54 62       ok           542    4     87     4      34  60.92  91.50     0
+      |AAAAAAAAABBBBBBCCCCCDDDD..EEFFFFFGGGG.HHHHHHHHHH..IIIIIIIIIJJJJ.|
+       A=P46  B=P47  C=P48  D=P50  E=P40  F=P53  G=P54  H=P52  I=P45  J=P49
+  99  FREE P47           freed        139    0    186     5      99  46.77  81.84     0
+      |AAAAAAAAA......BBBBBCCCC..DDEEEEEFFFF.GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P48  C=P50  D=P40  E=P53  F=P54  G=P52  H=P45  I=P49
+ 100  ALLOC P55 148      FAIL-ext       -    5    186     5      99  46.77  81.84     0
+      |AAAAAAAAA......BBBBBCCCC..DDEEEEEFFFF.GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P48  C=P50  D=P40  E=P53  F=P54  G=P52  H=P45  I=P49
+ 101  FREE P48           freed        238    0    273     5     186  31.87  73.34     0
+      |AAAAAAAAA............BBBB..CCDDDDDEEEE.FFFFFFFFFF..GGGGGGGGGHHHH|
+       A=P46  B=P50  C=P40  D=P53  E=P54  F=P52  G=P45  H=P49
+ 102  ALLOC P56 69       ok           139    5    204     5     117  42.65  80.08     0
+      |AAAAAAAAABBBB.......CCCC..DDEEEEEFFFF.GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P56  C=P50  D=P40  E=P53  F=P54  G=P52  H=P45  I=P49
+ 103  ALLOC P57 122      FAIL-ext       -    5    204     5     117  42.65  80.08     0
+      |AAAAAAAAABBBB.......CCCC..DDEEEEEFFFF.GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P56  C=P50  D=P40  E=P53  F=P54  G=P52  H=P45  I=P49
+ 104  ALLOC P58 78       ok           208    5    126     5      39  69.05  87.70     0
+      |AAAAAAAAABBBBCCCCC..DDDD..EEFFFFFGGGG.HHHHHHHHHH..IIIIIIIIIJJJJ.|
+       A=P46  B=P56  C=P58  D=P50  E=P40  F=P53  G=P54  H=P52  I=P45  J=P49
+ 105  FREE P54           freed        542    0    188     5      75  60.11  81.64     0
+      |AAAAAAAAABBBBCCCCC..DDDD..EEFFFFF.....GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P56  C=P58  D=P50  E=P40  F=P53  G=P52  H=P45  I=P49
+ 106  FREE P40           freed        421    0    223     5      75  66.37  78.22     0
+      |AAAAAAAAABBBBCCCCC..DDDD....EEEEE.....FFFFFFFFFF..GGGGGGGGGHHHH.|
+       A=P46  B=P56  C=P58  D=P50  E=P53  F=P52  G=P45  H=P49
+ 107  ALLOC P59 91       FAIL-ext       -    5    223     5      75  66.37  78.22     0
+      |AAAAAAAAABBBBCCCCC..DDDD....EEEEE.....FFFFFFFFFF..GGGGGGGGGHHHH.|
+       A=P46  B=P56  C=P58  D=P50  E=P53  F=P52  G=P45  H=P49
+ 108  ALLOC P60 69       ok           542    5    154     5      59  61.69  84.96     0
+      |AAAAAAAAABBBBCCCCC..DDDD....EEEEEFFFF.GGGGGGGGGG..HHHHHHHHHIIII.|
+       A=P46  B=P56  C=P58  D=P50  E=P53  F=P60  G=P52  H=P45  I=P49
+---------------------------------------------------------------------------------------
+workload                : Random small (seed 7)
+strategy                : Best Fit
+requests                : 60
+allocated               : 55
+failed                  : 5
+ext_frag_failures       : 5
+success_rate_pct        : 91.67
+avg_utilisation_pct     : 54.85
+peak_utilisation_pct    : 91.5
+avg_external_frag_pct   : 36.11
+max_external_frag_pct   : 69.05
+final_internal_frag_kb  : 0
+avg_internal_frag_kb    : 0.0
+avg_holes               : 3.63
+final_holes             : 5
+final_largest_hole_kb   : 59
+avg_holes_examined      : 3.57
+compactions             : 0
+kb_moved                : 0
+runtime_ms              : 2.321
+failed processes        : P25, P29, P55, P57, P59

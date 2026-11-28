@@ -1,0 +1,14 @@
+{
+  "name": "Fixed partitions with frees",
+  "description": "Eight fixed partitions (2048 KB total). Processes arrive and leave; shows internal fragmentation and partitions that are free but too small.",
+  "mode": "fixed",
+  "partitions": [64, 128, 256, 512, 128, 384, 64, 512],
+  "events": [
+    ["ALLOC", "J1", 100], ["ALLOC", "J2", 500], ["ALLOC", "J3", 60],
+    ["ALLOC", "J4", 200], ["ALLOC", "J5", 350], ["ALLOC", "J6", 120],
+    ["FREE", "J2"], ["ALLOC", "J7", 300], ["ALLOC", "J8", 40],
+    ["FREE", "J4"], ["ALLOC", "J9", 250], ["ALLOC", "J10", 500],
+    ["FREE", "J1"], ["FREE", "J6"], ["ALLOC", "J11", 110], ["ALLOC", "J12", 64],
+    ["ALLOC", "J13", 450]
+  ]
+}

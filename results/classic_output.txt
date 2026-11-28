@@ -1,0 +1,74 @@
+
+Workload : Classic fixed partitions
+Partitions (KB): [100, 500, 200, 300, 600]
+Processes (KB): P1=212, P2=417, P3=112, P4=426
+
+== First Fit ==
+  ALLOC P1 212   -> ok       partition at   100
+  ALLOC P2 417   -> ok       partition at  1100
+  ALLOC P3 112   -> ok       partition at   600
+  ALLOC P4 426   -> FAIL     partition at     -
+  final layout:
+     start    end  owner      size   used  waste
+         0    100  free        100      -      -
+       100    600  P1          500    212    288
+       600    800  P3          200    112     88
+       800   1100  free        300      -      -
+      1100   1700  P2          600    417    183
+    |....AAAAAAAAAAAAAAAAAAABBBBBBBB...........CCCCCCCCCCCCCCCCCCCCCC|
+     A=P1  B=P3  C=P2
+
+== Best Fit ==
+  ALLOC P1 212   -> ok       partition at   800
+  ALLOC P2 417   -> ok       partition at   100
+  ALLOC P3 112   -> ok       partition at   600
+  ALLOC P4 426   -> ok       partition at  1100
+  final layout:
+     start    end  owner      size   used  waste
+         0    100  free        100      -      -
+       100    600  P2          500    417     83
+       600    800  P3          200    112     88
+       800   1100  P1          300    212     88
+      1100   1700  P4          600    426    174
+    |....AAAAAAAAAAAAAAAAAAABBBBBBBBCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDD|
+     A=P2  B=P3  C=P1  D=P4
+
+== Worst Fit ==
+  ALLOC P1 212   -> ok       partition at  1100
+  ALLOC P2 417   -> ok       partition at   100
+  ALLOC P3 112   -> ok       partition at   800
+  ALLOC P4 426   -> FAIL     partition at     -
+  final layout:
+     start    end  owner      size   used  waste
+         0    100  free        100      -      -
+       100    600  P2          500    417     83
+       600    800  free        200      -      -
+       800   1100  P3          300    112    188
+      1100   1700  P1          600    212    388
+    |....AAAAAAAAAAAAAAAAAAA........BBBBBBBBBBBCCCCCCCCCCCCCCCCCCCCCC|
+     A=P2  B=P3  C=P1
+
+== Next Fit ==
+  ALLOC P1 212   -> ok       partition at   100
+  ALLOC P2 417   -> ok       partition at  1100
+  ALLOC P3 112   -> ok       partition at   600
+  ALLOC P4 426   -> FAIL     partition at     -
+  final layout:
+     start    end  owner      size   used  waste
+         0    100  free        100      -      -
+       100    600  P1          500    212    288
+       600    800  P3          200    112     88
+       800   1100  free        300      -      -
+      1100   1700  P2          600    417    183
+    |....AAAAAAAAAAAAAAAAAAABBBBBBBB...........CCCCCCCCCCCCCCCCCCCCCC|
+     A=P1  B=P3  C=P2
+
+Summary - classic fixed partitions
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |     3 |    1 |       0 |     75.0 |     34.2 |    37.5 |     559 |      2.8 |     2.50 |
+| Best Fit  |     4 |    0 |       0 |    100.0 |     40.4 |    26.2 |     433 |      2.5 |     3.50 |
+| Worst Fit |     3 |    1 |       0 |     75.0 |     34.2 |    42.8 |     659 |      2.8 |     3.50 |
+| Next Fit  |     3 |    1 |       0 |     75.0 |     34.2 |    37.5 |     559 |      2.8 |     2.25 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+

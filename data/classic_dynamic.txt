@@ -1,0 +1,25 @@
+# Same textbook exercise, but with VARIABLE partitions (holes are split).
+# Step 1: OS blocks K1..K4 (50 KB each) separate five holes of
+#         100, 500, 200, 300 and 600 KB. H1..H5 are placeholders that are
+#         freed immediately to leave those holes behind.
+# Step 2: processes of 212, 417, 112 and 426 KB arrive in order.
+NAME Classic dynamic holes
+MEMORY 1900
+ALLOC H1 100
+ALLOC K1 50
+ALLOC H2 500
+ALLOC K2 50
+ALLOC H3 200
+ALLOC K3 50
+ALLOC H4 300
+ALLOC K4 50
+ALLOC H5 600
+FREE H1
+FREE H2
+FREE H3
+FREE H4
+FREE H5
+ALLOC P1 212
+ALLOC P2 417
+ALLOC P3 112
+ALLOC P4 426

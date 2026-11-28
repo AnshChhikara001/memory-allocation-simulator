@@ -1,0 +1,79 @@
+Workload : Fixed partitions with frees
+Strategy : Worst Fit
+Mode     : fixed   Total memory: 2048 KB
+
+step  event              result      addr exam   free holes largest   ext%  util%   int
+---------------------------------------------------------------------------------------
+   1  ALLOC J1 100       ok           448    8   1536     7     512  66.67   4.88   412
+      |..............AAAAAAAAAAAAAAAA..................................|
+       A=J1
+   2  ALLOC J2 500       ok          1536    7   1024     6     384  62.50  29.30   424
+      |..............AAAAAAAAAAAAAAAA..................BBBBBBBBBBBBBBBB|
+       A=J1  B=J2
+   3  ALLOC J3 60        ok          1088    6    640     5     256  60.00  32.23   748
+      |..............AAAAAAAAAAAAAAAA....BBBBBBBBBBBB..CCCCCCCCCCCCCCCC|
+       A=J1  B=J3  C=J2
+   4  ALLOC J4 200       ok           192    5    384     4     128  66.67  41.99   804
+      |......AAAAAAAABBBBBBBBBBBBBBBB....CCCCCCCCCCCC..DDDDDDDDDDDDDDDD|
+       A=J4  B=J1  C=J3  D=J2
+   5  ALLOC J5 350       FAIL-ext       -    4    384     4     128  66.67  41.99   804
+      |......AAAAAAAABBBBBBBBBBBBBBBB....CCCCCCCCCCCC..DDDDDDDDDDDDDDDD|
+       A=J4  B=J1  C=J3  D=J2
+   6  ALLOC J6 120       ok            64    4    256     3     128  50.00  47.85   812
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCC....DDDDDDDDDDDD..EEEEEEEEEEEEEEEE|
+       A=J6  B=J4  C=J1  D=J3  E=J2
+   7  FREE J2            freed       1536    0    768     4     512  33.33  23.44   800
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCC....DDDDDDDDDDDD..................|
+       A=J6  B=J4  C=J1  D=J3
+   8  ALLOC J7 300       ok          1536    4    256     3     128  50.00  38.09  1012
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCC....DDDDDDDDDDDD..EEEEEEEEEEEEEEEE|
+       A=J6  B=J4  C=J1  D=J3  E=J7
+   9  ALLOC J8 40        ok           960    3    128     2      64  50.00  40.04  1100
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCCDDDDEEEEEEEEEEEE..FFFFFFFFFFFFFFFF|
+       A=J6  B=J4  C=J1  D=J8  E=J3  F=J7
+  10  FREE J4            freed        192    0    384     3     256  33.33  30.27  1044
+      |..AAAA........BBBBBBBBBBBBBBBBCCCCDDDDDDDDDDDD..EEEEEEEEEEEEEEEE|
+       A=J6  B=J1  C=J8  D=J3  E=J7
+  11  ALLOC J9 250       ok           192    3    128     2      64  50.00  42.48  1050
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCCDDDDEEEEEEEEEEEE..FFFFFFFFFFFFFFFF|
+       A=J6  B=J9  C=J1  D=J8  E=J3  F=J7
+  12  ALLOC J10 500      FAIL           -    2    128     2      64  50.00  42.48  1050
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCCDDDDEEEEEEEEEEEE..FFFFFFFFFFFFFFFF|
+       A=J6  B=J9  C=J1  D=J8  E=J3  F=J7
+  13  FREE J1            freed        448    0    640     3     512  20.00  37.60   638
+      |..AAAABBBBBBBB................CCCCDDDDDDDDDDDD..EEEEEEEEEEEEEEEE|
+       A=J6  B=J9  C=J8  D=J3  E=J7
+  14  FREE J6            freed         64    0    768     4     512  33.33  31.74   630
+      |......AAAAAAAA................BBBBCCCCCCCCCCCC..DDDDDDDDDDDDDDDD|
+       A=J9  B=J8  C=J3  D=J7
+  15  ALLOC J11 110      ok           448    4    256     3     128  50.00  37.11  1032
+      |......AAAAAAAABBBBBBBBBBBBBBBBCCCCDDDDDDDDDDDD..EEEEEEEEEEEEEEEE|
+       A=J9  B=J11  C=J8  D=J3  E=J7
+  16  ALLOC J12 64       ok            64    3    128     2      64  50.00  40.23  1096
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCCDDDDEEEEEEEEEEEE..FFFFFFFFFFFFFFFF|
+       A=J12  B=J9  C=J11  D=J8  E=J3  F=J7
+  17  ALLOC J13 450      FAIL           -    2    128     2      64  50.00  40.23  1096
+      |..AAAABBBBBBBBCCCCCCCCCCCCCCCCDDDDEEEEEEEEEEEE..FFFFFFFFFFFFFFFF|
+       A=J12  B=J9  C=J11  D=J8  E=J3  F=J7
+---------------------------------------------------------------------------------------
+workload                : Fixed partitions with frees
+strategy                : Worst Fit
+requests                : 13
+allocated               : 10
+failed                  : 3
+ext_frag_failures       : 1
+success_rate_pct        : 76.92
+avg_utilisation_pct     : 35.41
+peak_utilisation_pct    : 47.85
+avg_external_frag_pct   : 49.56
+max_external_frag_pct   : 66.67
+final_internal_frag_kb  : 1096
+avg_internal_frag_kb    : 856.0
+avg_holes               : 3.47
+final_holes             : 2
+final_largest_hole_kb   : 64
+avg_holes_examined      : 4.23
+compactions             : 0
+kb_moved                : 0
+runtime_ms              : 0.379
+failed processes        : J5, J10, J13

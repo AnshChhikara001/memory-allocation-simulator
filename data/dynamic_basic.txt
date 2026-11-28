@@ -1,0 +1,20 @@
+# Small dynamic workload on 1024 KB. Shows splitting, coalescing,
+# external fragmentation and an explicit compaction.
+NAME Dynamic basic
+MEMORY 1024
+ALLOC P1 120
+ALLOC P2 200
+ALLOC P3 80
+ALLOC P4 250
+ALLOC P5 150
+FREE P2          # 200 KB hole between P1 and P3
+FREE P4          # 250 KB hole between P3 and P5
+ALLOC P6 90
+ALLOC P7 180
+ALLOC P8 60
+FREE P1
+ALLOC P9 300     # may fail: free memory is scattered
+COMPACT          # slide everything down, one big hole remains
+ALLOC P10 300
+FREE P5
+ALLOC P11 100

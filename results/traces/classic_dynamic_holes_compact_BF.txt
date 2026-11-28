@@ -1,0 +1,81 @@
+Workload : Classic dynamic holes
+Strategy : Best Fit
+Mode     : dynamic   Total memory: 1900 KB
+
+step  event              result      addr exam   free holes largest   ext%  util%   int
+---------------------------------------------------------------------------------------
+   1  ALLOC H1 100       ok             0    1   1800     1    1800   0.00   5.26     0
+      |AAA.............................................................|
+       A=H1
+   2  ALLOC K1 50        ok           100    1   1750     1    1750   0.00   7.89     0
+      |AAABB...........................................................|
+       A=H1  B=K1
+   3  ALLOC H2 500       ok           150    1   1250     1    1250   0.00  34.21     0
+      |AAABBCCCCCCCCCCCCCCCCC..........................................|
+       A=H1  B=K1  C=H2
+   4  ALLOC K2 50        ok           650    1   1200     1    1200   0.00  36.84     0
+      |AAABBCCCCCCCCCCCCCCCCCDD........................................|
+       A=H1  B=K1  C=H2  D=K2
+   5  ALLOC H3 200       ok           700    1   1000     1    1000   0.00  47.37     0
+      |AAABBCCCCCCCCCCCCCCCCCDDEEEEEEE.................................|
+       A=H1  B=K1  C=H2  D=K2  E=H3
+   6  ALLOC K3 50        ok           900    1    950     1     950   0.00  50.00     0
+      |AAABBCCCCCCCCCCCCCCCCCDDEEEEEEEFF...............................|
+       A=H1  B=K1  C=H2  D=K2  E=H3  F=K3
+   7  ALLOC H4 300       ok           950    1    650     1     650   0.00  65.79     0
+      |AAABBCCCCCCCCCCCCCCCCCDDEEEEEEEFFGGGGGGGGGG.....................|
+       A=H1  B=K1  C=H2  D=K2  E=H3  F=K3  G=H4
+   8  ALLOC K4 50        ok          1250    1    600     1     600   0.00  68.42     0
+      |AAABBCCCCCCCCCCCCCCCCCDDEEEEEEEFFGGGGGGGGGGHH...................|
+       A=H1  B=K1  C=H2  D=K2  E=H3  F=K3  G=H4  H=K4
+   9  ALLOC H5 600       ok          1300    1      0     0       0   0.00 100.00     0
+      |AAABBCCCCCCCCCCCCCCCCCDDEEEEEEEFFGGGGGGGGGGHHIIIIIIIIIIIIIIIIIII|
+       A=H1  B=K1  C=H2  D=K2  E=H3  F=K3  G=H4  H=K4  I=H5
+  10  FREE H1            freed          0    0    100     1     100   0.00  94.74     0
+      |...AABBBBBBBBBBBBBBBBBCCDDDDDDDEEFFFFFFFFFFGGHHHHHHHHHHHHHHHHHHH|
+       A=K1  B=H2  C=K2  D=H3  E=K3  F=H4  G=K4  H=H5
+  11  FREE H2            freed        150    0    600     2     500  16.67  68.42     0
+      |...AA.................BBCCCCCCCDDEEEEEEEEEEFFGGGGGGGGGGGGGGGGGGG|
+       A=K1  B=K2  C=H3  D=K3  E=H4  F=K4  G=H5
+  12  FREE H3            freed        700    0    800     3     500  37.50  57.89     0
+      |...AA.................BB.......CCDDDDDDDDDDEEFFFFFFFFFFFFFFFFFFF|
+       A=K1  B=K2  C=K3  D=H4  E=K4  F=H5
+  13  FREE H4            freed        950    0   1100     4     500  54.55  42.11     0
+      |...AA.................BB.......CC..........DDEEEEEEEEEEEEEEEEEEE|
+       A=K1  B=K2  C=K3  D=K4  E=H5
+  14  FREE H5            freed       1300    0   1700     5     600  64.71  10.53     0
+      |...AA.................BB.......CC..........DD...................|
+       A=K1  B=K2  C=K3  D=K4
+  15  ALLOC P1 212       ok           950    5   1488     5     600  59.68  21.68     0
+      |...AA.................BB.......CCDDDDDDD...EE...................|
+       A=K1  B=K2  C=K3  D=P1  E=K4
+  16  ALLOC P2 417       ok           150    5   1071     5     600  43.98  43.63     0
+      |...AABBBBBBBBBBBBBB...CC.......DDEEEEEEE...FF...................|
+       A=K1  B=P2  C=K2  D=K3  E=P1  F=K4
+  17  ALLOC P3 112       ok           700    5    959     5     600  37.43  49.53     0
+      |...AABBBBBBBBBBBBBB...CCDDDD...EEFFFFFFF...GG...................|
+       A=K1  B=P2  C=K2  D=P3  E=K3  F=P1  G=K4
+  18  ALLOC P4 426       ok          1300    5    533     5     174  67.35  71.95     0
+      |...AABBBBBBBBBBBBBB...CCDDDD...EEFFFFFFF...GGHHHHHHHHHHHHHH.....|
+       A=K1  B=P2  C=K2  D=P3  E=K3  F=P1  G=K4  H=P4
+---------------------------------------------------------------------------------------
+workload                : Classic dynamic holes
+strategy                : Best Fit
+requests                : 13
+allocated               : 13
+failed                  : 0
+ext_frag_failures       : 0
+success_rate_pct        : 100.0
+avg_utilisation_pct     : 48.68
+peak_utilisation_pct    : 100.0
+avg_external_frag_pct   : 21.21
+max_external_frag_pct   : 67.35
+final_internal_frag_kb  : 0
+avg_internal_frag_kb    : 0.0
+avg_holes               : 2.39
+final_holes             : 5
+final_largest_hole_kb   : 174
+avg_holes_examined      : 2.23
+compactions             : 0
+kb_moved                : 0
+runtime_ms              : 0.405

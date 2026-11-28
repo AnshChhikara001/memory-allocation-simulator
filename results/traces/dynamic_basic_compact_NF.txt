@@ -1,0 +1,76 @@
+Workload : Dynamic basic
+Strategy : Next Fit
+Mode     : dynamic   Total memory: 1024 KB
+
+step  event              result      addr exam   free holes largest   ext%  util%   int
+---------------------------------------------------------------------------------------
+   1  ALLOC P1 120       ok             0    1    904     1     904   0.00  11.72     0
+      |AAAAAAAA........................................................|
+       A=P1
+   2  ALLOC P2 200       ok           120    1    704     1     704   0.00  31.25     0
+      |AAAAAAAABBBBBBBBBBBB............................................|
+       A=P1  B=P2
+   3  ALLOC P3 80        ok           320    1    624     1     624   0.00  39.06     0
+      |AAAAAAAABBBBBBBBBBBBCCCCC.......................................|
+       A=P1  B=P2  C=P3
+   4  ALLOC P4 250       ok           400    1    374     1     374   0.00  63.48     0
+      |AAAAAAAABBBBBBBBBBBBCCCCCDDDDDDDDDDDDDDDD.......................|
+       A=P1  B=P2  C=P3  D=P4
+   5  ALLOC P5 150       ok           650    1    224     1     224   0.00  78.12     0
+      |AAAAAAAABBBBBBBBBBBBCCCCCDDDDDDDDDDDDDDDDEEEEEEEEE..............|
+       A=P1  B=P2  C=P3  D=P4  E=P5
+   6  FREE P2            freed        120    0    424     2     224  47.17  58.59     0
+      |AAAAAAAA............BBBBBCCCCCCCCCCCCCCCCDDDDDDDDD..............|
+       A=P1  B=P3  C=P4  D=P5
+   7  FREE P4            freed        400    0    674     3     250  62.91  34.18     0
+      |AAAAAAAA............BBBBB................CCCCCCCCC..............|
+       A=P1  B=P3  C=P5
+   8  ALLOC P6 90        ok           800    1    584     3     250  57.19  42.97     0
+      |AAAAAAAA............BBBBB................CCCCCCCCCDDDDDD........|
+       A=P1  B=P3  C=P5  D=P6
+   9  ALLOC P7 180       ok           120    2    404     3     250  38.12  60.55     0
+      |AAAAAAAABBBBBBBBBBB.CCCCC................DDDDDDDDDEEEEEE........|
+       A=P1  B=P7  C=P3  D=P5  E=P6
+  10  ALLOC P8 60        ok           400    2    344     3     190  44.77  66.41     0
+      |AAAAAAAABBBBBBBBBBB.CCCCCDDDD............EEEEEEEEEFFFFFF........|
+       A=P1  B=P7  C=P3  D=P8  E=P5  F=P6
+  11  FREE P1            freed          0    0    464     4     190  59.05  54.69     0
+      |........AAAAAAAAAAA.BBBBBCCCC............DDDDDDDDDEEEEEE........|
+       A=P7  B=P3  C=P8  D=P5  E=P6
+  12  ALLOC P9 300       ok+cmp       560    5    164     1     164   0.00  83.98     0
+      |AAAAAAAAAAABBBBBCCCCDDDDDDDDDEEEEEEFFFFFFFFFFFFFFFFFFF..........|
+       A=P7  B=P3  C=P8  D=P5  E=P6  F=P9
+  13  COMPACT            compact        -    0    164     1     164   0.00  83.98     0
+      |AAAAAAAAAAABBBBBCCCCDDDDDDDDDEEEEEEFFFFFFFFFFFFFFFFFFF..........|
+       A=P7  B=P3  C=P8  D=P5  E=P6  F=P9
+  14  ALLOC P10 300      FAIL           -    1    164     1     164   0.00  83.98     0
+      |AAAAAAAAAAABBBBBCCCCDDDDDDDDDEEEEEEFFFFFFFFFFFFFFFFFFF..........|
+       A=P7  B=P3  C=P8  D=P5  E=P6  F=P9
+  15  FREE P5            freed        320    0    314     2     164  47.77  69.34     0
+      |AAAAAAAAAAABBBBBCCCC.........DDDDDDEEEEEEEEEEEEEEEEEEE..........|
+       A=P7  B=P3  C=P8  D=P6  E=P9
+  16  ALLOC P11 100      ok           320    1    214     2     164  23.36  79.10     0
+      |AAAAAAAAAAABBBBBCCCCDDDDDD...EEEEEEFFFFFFFFFFFFFFFFFFF..........|
+       A=P7  B=P3  C=P8  D=P11  E=P6  F=P9
+---------------------------------------------------------------------------------------
+workload                : Dynamic basic
+strategy                : Next Fit
+requests                : 11
+allocated               : 10
+failed                  : 1
+ext_frag_failures       : 0
+success_rate_pct        : 90.91
+avg_utilisation_pct     : 58.84
+peak_utilisation_pct    : 83.98
+avg_external_frag_pct   : 23.77
+max_external_frag_pct   : 62.91
+final_internal_frag_kb  : 0
+avg_internal_frag_kb    : 0.0
+avg_holes               : 1.88
+final_holes             : 2
+final_largest_hole_kb   : 164
+avg_holes_examined      : 1.55
+compactions             : 2
+kb_moved                : 560
+runtime_ms              : 0.382
+failed processes        : P10

@@ -1,0 +1,60 @@
+2026-11-28 14:42:07 | INFO    | memsim.memory | FF ALLOC P9 300 KB failed (external fragmentation: enough total free memory but no single hole fits)
+2026-11-28 14:42:07 | INFO    | memsim.memory | FF COMPACT moved 560 KB
+2026-11-28 14:42:07 | INFO    | memsim.memory | FF ALLOC P10 300 KB -> addr 560 (block 300 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | FF FREE P5 (150 KB at 410)
+2026-11-28 14:42:07 | INFO    | memsim.memory | FF ALLOC P11 100 KB -> addr 410 (block 100 KB)
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN end workload=Dynamic basic strategy=First Fit allocated=10/11 ext_frag_avg=26.33%
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN start workload=Dynamic basic strategy=Best Fit events=16
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P1 120 KB -> addr 0 (block 120 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P2 200 KB -> addr 120 (block 200 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P3 80 KB -> addr 320 (block 80 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P4 250 KB -> addr 400 (block 250 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P5 150 KB -> addr 650 (block 150 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF FREE P2 (200 KB at 120)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF FREE P4 (250 KB at 400)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P6 90 KB -> addr 120 (block 90 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P7 180 KB -> addr 800 (block 180 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P8 60 KB -> addr 210 (block 60 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF FREE P1 (120 KB at 0)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P9 300 KB failed (external fragmentation: enough total free memory but no single hole fits)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF COMPACT moved 560 KB
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P10 300 KB -> addr 560 (block 300 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF FREE P5 (150 KB at 230)
+2026-11-28 14:42:07 | INFO    | memsim.memory | BF ALLOC P11 100 KB -> addr 230 (block 100 KB)
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN end workload=Dynamic basic strategy=Best Fit allocated=10/11 ext_frag_avg=24.76%
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN start workload=Dynamic basic strategy=Worst Fit events=16
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P1 120 KB -> addr 0 (block 120 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P2 200 KB -> addr 120 (block 200 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P3 80 KB -> addr 320 (block 80 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P4 250 KB -> addr 400 (block 250 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P5 150 KB -> addr 650 (block 150 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF FREE P2 (200 KB at 120)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF FREE P4 (250 KB at 400)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P6 90 KB -> addr 400 (block 90 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P7 180 KB -> addr 800 (block 180 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P8 60 KB -> addr 120 (block 60 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF FREE P1 (120 KB at 0)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P9 300 KB failed (external fragmentation: enough total free memory but no single hole fits)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF COMPACT moved 560 KB
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P10 300 KB -> addr 560 (block 300 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF FREE P5 (150 KB at 230)
+2026-11-28 14:42:07 | INFO    | memsim.memory | WF ALLOC P11 100 KB -> addr 860 (block 100 KB)
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN end workload=Dynamic basic strategy=Worst Fit allocated=10/11 ext_frag_avg=30.28%
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN start workload=Dynamic basic strategy=Next Fit events=16
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P1 120 KB -> addr 0 (block 120 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P2 200 KB -> addr 120 (block 200 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P3 80 KB -> addr 320 (block 80 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P4 250 KB -> addr 400 (block 250 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P5 150 KB -> addr 650 (block 150 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF FREE P2 (200 KB at 120)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF FREE P4 (250 KB at 400)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P6 90 KB -> addr 800 (block 90 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P7 180 KB -> addr 120 (block 180 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P8 60 KB -> addr 400 (block 60 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF FREE P1 (120 KB at 0)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P9 300 KB failed (external fragmentation: enough total free memory but no single hole fits)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF COMPACT moved 560 KB
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P10 300 KB -> addr 560 (block 300 KB)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF FREE P5 (150 KB at 320)
+2026-11-28 14:42:07 | INFO    | memsim.memory | NF ALLOC P11 100 KB -> addr 860 (block 100 KB)
+2026-11-28 14:42:07 | INFO    | memsim.simulator | RUN end workload=Dynamic basic strategy=Next Fit allocated=10/11 ext_frag_avg=27.87%

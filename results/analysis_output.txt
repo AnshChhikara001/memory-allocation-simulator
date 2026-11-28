@@ -1,0 +1,268 @@
+
+### classic_dynamic.txt
+Classic dynamic holes  (dynamic, 1900 KB, 13 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    12 |    1 |       1 |     92.3 |     47.4 |    24.6 |       0 |      2.4 |     1.77 |
+| Best Fit  |    13 |    0 |       0 |    100.0 |     48.7 |    21.2 |       0 |      2.4 |     2.23 |
+| Worst Fit |    12 |    1 |       1 |     92.3 |     47.4 |    24.5 |       0 |      2.4 |     2.23 |
+| Next Fit  |    12 |    1 |       1 |     92.3 |     47.4 |    23.5 |       0 |      2.4 |     1.54 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : Best Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : Best Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Classic dynamic holes'
+
+Classic dynamic holes  (dynamic, 1900 KB, 13 requests, compaction on)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    13 |    0 |       0 |    100.0 |     48.7 |    20.8 |       0 |      2.2 |     1.85 |
+| Best Fit  |    13 |    0 |       0 |    100.0 |     48.7 |    21.2 |       0 |      2.4 |     2.23 |
+| Worst Fit |    13 |    0 |       0 |    100.0 |     48.7 |    20.7 |       0 |      2.2 |     2.31 |
+| Next Fit  |    13 |    0 |       0 |    100.0 |     48.7 |    20.2 |       0 |      2.2 |     1.62 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Next Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Classic dynamic holes'
+
+### classic_fixed.json
+Classic fixed partitions  (fixed, 1700 KB, 4 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |     3 |    1 |       0 |     75.0 |     34.2 |    37.5 |     559 |      2.8 |     2.50 |
+| Best Fit  |     4 |    0 |       0 |    100.0 |     40.4 |    26.2 |     433 |      2.5 |     3.50 |
+| Worst Fit |     3 |    1 |       0 |     75.0 |     34.2 |    42.8 |     659 |      2.8 |     3.50 |
+| Next Fit  |     3 |    1 |       0 |     75.0 |     34.2 |    37.5 |     559 |      2.8 |     2.25 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : Best Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : Best Fit
+  - lowest internal fragmentation       : Best Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Classic fixed partitions'
+
+### dynamic_basic.txt
+Dynamic basic  (dynamic, 1024 KB, 11 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    10 |    1 |       1 |     90.9 |     55.2 |    26.3 |       0 |      2.1 |     1.36 |
+| Best Fit  |    10 |    1 |       1 |     90.9 |     55.2 |    24.8 |       0 |      2.1 |     1.91 |
+| Worst Fit |    10 |    1 |       1 |     90.9 |     55.2 |    30.3 |       0 |      2.1 |     1.91 |
+| Next Fit  |    10 |    1 |       1 |     90.9 |     55.2 |    27.9 |       0 |      2.1 |     1.45 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : First Fit
+  outputs saved under results/ for 'Dynamic basic'
+
+Dynamic basic  (dynamic, 1024 KB, 11 requests, compaction on)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    10 |    1 |       0 |     90.9 |     58.8 |    23.1 |       0 |      1.9 |     1.45 |
+| Best Fit  |    10 |    1 |       0 |     90.9 |     58.8 |    21.9 |       0 |      1.9 |     2.00 |
+| Worst Fit |    10 |    1 |       0 |     90.9 |     58.8 |    26.2 |       0 |      1.9 |     2.00 |
+| Next Fit  |    10 |    1 |       0 |     90.9 |     58.8 |    23.8 |       0 |      1.9 |     1.55 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : First Fit
+  outputs saved under results/ for 'Dynamic basic'
+
+### dynamic_mixed.txt
+Dynamic mixed  (dynamic, 2048 KB, 24 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    22 |    2 |       2 |     91.7 |     52.7 |    40.4 |       0 |      3.6 |     1.96 |
+| Best Fit  |    22 |    2 |       1 |     91.7 |     55.0 |    36.7 |       0 |      3.8 |     3.50 |
+| Worst Fit |    21 |    3 |       3 |     87.5 |     52.2 |    47.2 |       0 |      3.6 |     3.29 |
+| Next Fit  |    21 |    3 |       3 |     87.5 |     52.2 |    45.6 |       0 |      3.6 |     1.71 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : Best Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Dynamic mixed'
+
+Dynamic mixed  (dynamic, 2048 KB, 24 requests, compaction on)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    22 |    2 |       0 |     91.7 |     57.3 |    33.4 |       0 |      3.0 |     1.92 |
+| Best Fit  |    22 |    2 |       0 |     91.7 |     57.3 |    32.9 |       0 |      3.1 |     3.00 |
+| Worst Fit |    22 |    2 |       0 |     91.7 |     57.3 |    39.3 |       0 |      2.9 |     2.79 |
+| Next Fit  |    22 |    2 |       0 |     91.7 |     57.3 |    36.5 |       0 |      2.8 |     1.54 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Dynamic mixed'
+
+### fixed_lab.json
+Fixed partitions with frees  (fixed, 2048 KB, 13 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    12 |    1 |       0 |     92.3 |     57.1 |    25.7 |     374 |      2.4 |     1.23 |
+| Best Fit  |    12 |    1 |       0 |     92.3 |     57.1 |    25.7 |     374 |      2.4 |     3.38 |
+| Worst Fit |    10 |    3 |       1 |     76.9 |     35.4 |    49.6 |    1096 |      3.5 |     4.23 |
+| Next Fit  |    11 |    2 |       0 |     84.6 |     48.5 |    29.6 |     810 |      2.7 |     1.46 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit
+  - lowest avg external fragmentation   : First Fit, Best Fit
+  - highest avg utilisation             : First Fit, Best Fit
+  - lowest internal fragmentation       : First Fit, Best Fit
+  - fewest holes examined               : First Fit
+  outputs saved under results/ for 'Fixed partitions with frees'
+
+### random_large.txt
+Random large (seed 2024)  (dynamic, 4096 KB, 500 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |   331 |  169 |     166 |     66.2 |     72.6 |    61.7 |       0 |      8.5 |     6.13 |
+| Best Fit  |   321 |  179 |     158 |     64.2 |     74.5 |    57.2 |       0 |      8.1 |     7.97 |
+| Worst Fit |   311 |  189 |     185 |     62.2 |     67.1 |    71.6 |       0 |      7.9 |     7.80 |
+| Next Fit  |   315 |  185 |     181 |     63.0 |     71.1 |    65.4 |       0 |      8.3 |     4.92 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : Best Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Random large (seed 2024)'
+
+Random large (seed 2024)  (dynamic, 4096 KB, 500 requests, compaction on)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |   337 |  163 |       0 |     67.4 |     83.9 |    34.4 |       0 |      3.3 |     2.41 |
+| Best Fit  |   337 |  163 |       0 |     67.4 |     83.9 |    33.4 |       0 |      3.4 |     3.56 |
+| Worst Fit |   337 |  163 |       0 |     67.4 |     83.9 |    35.4 |       0 |      3.2 |     3.33 |
+| Next Fit  |   337 |  163 |       0 |     67.4 |     83.9 |    34.4 |       0 |      3.4 |     2.19 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Random large (seed 2024)'
+
+### random_small.txt
+Random small (seed 7)  (dynamic, 1024 KB, 60 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    55 |    5 |       5 |     91.7 |     55.0 |    35.6 |       0 |      3.3 |     2.30 |
+| Best Fit  |    55 |    5 |       5 |     91.7 |     54.9 |    36.1 |       0 |      3.6 |     3.57 |
+| Worst Fit |    52 |    8 |       8 |     86.7 |     51.5 |    48.9 |       0 |      3.6 |     3.47 |
+| Next Fit  |    55 |    5 |       5 |     91.7 |     55.0 |    39.3 |       0 |      3.5 |     1.80 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Next Fit
+  - lowest avg external fragmentation   : First Fit
+  - highest avg utilisation             : First Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Random small (seed 7)'
+
+Random small (seed 7)  (dynamic, 1024 KB, 60 requests, compaction on)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |    55 |    5 |       0 |     91.7 |     56.1 |    28.5 |       0 |      2.9 |     2.13 |
+| Best Fit  |    55 |    5 |       0 |     91.7 |     56.1 |    27.1 |       0 |      2.8 |     2.78 |
+| Worst Fit |    55 |    5 |       0 |     91.7 |     56.1 |    38.0 |       0 |      2.6 |     2.62 |
+| Next Fit  |    55 |    5 |       0 |     91.7 |     56.1 |    29.6 |       0 |      2.6 |     1.57 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Random small (seed 7)'
+
+### random_small_requests.txt
+Random small requests unit 16 (seed 11)  (dynamic, 2048 KB, 200 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |   187 |   13 |      11 |     93.5 |     53.1 |    45.8 |     157 |      5.5 |     2.88 |
+| Best Fit  |   186 |   14 |      13 |     93.0 |     52.9 |    42.5 |     166 |      5.2 |     4.25 |
+| Worst Fit |   178 |   22 |      22 |     89.0 |     48.6 |    61.5 |     157 |      6.5 |     6.41 |
+| Next Fit  |   177 |   23 |      21 |     88.5 |     53.0 |    56.6 |     166 |      6.9 |     2.59 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit
+  - lowest internal fragmentation       : First Fit, Worst Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Random small requests unit 16 (seed 11)'
+
+Random small requests unit 16 (seed 11)  (dynamic, 2048 KB, 200 requests, compaction on)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |   185 |   15 |       0 |     92.5 |     59.4 |    33.8 |     176 |      3.7 |     2.35 |
+| Best Fit  |   185 |   15 |       0 |     92.5 |     59.4 |    33.7 |     176 |      3.7 |     3.42 |
+| Worst Fit |   185 |   15 |       0 |     92.5 |     59.4 |    42.2 |     176 |      3.6 |     3.75 |
+| Next Fit  |   185 |   15 |       0 |     92.5 |     59.4 |    40.0 |     176 |      3.7 |     1.68 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : First Fit, Best Fit, Worst Fit, Next Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit
+  outputs saved under results/ for 'Random small requests unit 16 (seed 11)'
+
+combined table: results/tables/all_results.csv (56 rows)
+Benchmark: 30 random workloads x 400 requests, 2048 KB, sizes 10-250 KB, load 0.85 (no compaction)
++-----------+----------------+----------------+----------------+----------------+----------------+---------------+
+| Strategy  |      Success % |     Avg util % | Avg ext frag % | Ext-frag fails | Holes examined |   Compactions |
++-----------+----------------+----------------+----------------+----------------+----------------+---------------+
+| First Fit | 95.07 +/- 1.10 | 54.62 +/- 4.02 | 43.33 +/- 4.05 | 19.67 +/- 4.40 |  2.94 +/- 0.25 | 0.00 +/- 0.00 |
+| Best Fit  | 95.62 +/- 1.07 | 55.62 +/- 4.13 | 40.54 +/- 3.63 | 17.30 +/- 4.31 |  4.79 +/- 0.44 | 0.00 +/- 0.00 |
+| Worst Fit | 92.64 +/- 1.55 | 52.04 +/- 3.52 | 57.91 +/- 4.12 | 29.40 +/- 6.21 |  4.73 +/- 0.44 | 0.00 +/- 0.00 |
+| Next Fit  | 94.47 +/- 1.01 | 53.87 +/- 3.79 | 50.85 +/- 4.01 | 22.03 +/- 4.04 |  1.85 +/- 0.14 | 0.00 +/- 0.00 |
++-----------+----------------+----------------+----------------+----------------+----------------+---------------+
+
+Benchmark: 30 random workloads x 400 requests, 2048 KB, sizes 10-250 KB, load 0.85 (with compaction)
++-----------+----------------+----------------+----------------+----------------+----------------+----------------+
+| Strategy  |      Success % |     Avg util % | Avg ext frag % | Ext-frag fails | Holes examined |    Compactions |
++-----------+----------------+----------------+----------------+----------------+----------------+----------------+
+| First Fit | 99.60 +/- 0.35 | 59.39 +/- 4.89 | 38.01 +/- 3.45 |  0.00 +/- 0.00 |  2.61 +/- 0.18 | 23.83 +/- 5.76 |
+| Best Fit  | 99.60 +/- 0.35 | 59.39 +/- 4.89 | 36.23 +/- 3.32 |  0.00 +/- 0.00 |  4.15 +/- 0.37 | 20.33 +/- 5.90 |
+| Worst Fit | 99.60 +/- 0.35 | 59.39 +/- 4.89 | 47.54 +/- 3.15 |  0.00 +/- 0.00 |  3.84 +/- 0.31 | 32.70 +/- 7.45 |
+| Next Fit  | 99.60 +/- 0.35 | 59.39 +/- 4.89 | 43.61 +/- 3.12 |  0.00 +/- 0.00 |  1.76 +/- 0.11 | 26.83 +/- 6.56 |
++-----------+----------------+----------------+----------------+----------------+----------------+----------------+
+

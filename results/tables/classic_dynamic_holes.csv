@@ -1,0 +1,5 @@
+workload,strategy,requests,allocated,failed,ext_frag_failures,success_rate_pct,avg_utilisation_pct,peak_utilisation_pct,avg_external_frag_pct,max_external_frag_pct,final_internal_frag_kb,avg_internal_frag_kb,avg_holes,final_holes,final_largest_hole_kb,avg_holes_examined,compactions,kb_moved,runtime_ms
+Classic dynamic holes,First Fit,13,12,1,1,92.31,47.44,100.0,24.59,71.99,0,0.0,2.39,5,300,1.77,0,0,0.558
+Classic dynamic holes,Best Fit,13,13,0,0,100.0,48.68,100.0,21.21,67.35,0,0.0,2.39,5,174,2.23,0,0,0.422
+Classic dynamic holes,Worst Fit,13,12,1,1,92.31,47.44,100.0,24.5,68.72,0,0.0,2.39,5,300,2.23,0,0,0.415
+Classic dynamic holes,Next Fit,13,12,1,1,92.31,47.44,100.0,23.48,66.4,0,0.0,2.39,5,388,1.54,0,0,0.405

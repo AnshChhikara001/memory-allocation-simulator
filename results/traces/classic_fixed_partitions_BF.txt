@@ -1,0 +1,39 @@
+Workload : Classic fixed partitions
+Strategy : Best Fit
+Mode     : fixed   Total memory: 1700 KB
+
+step  event              result      addr exam   free holes largest   ext%  util%   int
+---------------------------------------------------------------------------------------
+   1  ALLOC P1 212       ok           800    5   1400     4     600  57.14  12.47    88
+      |...............................AAAAAAAAAAA......................|
+       A=P1
+   2  ALLOC P2 417       ok           100    4    900     3     600  33.33  37.00   171
+      |....AAAAAAAAAAAAAAAAAAA........BBBBBBBBBBB......................|
+       A=P2  B=P1
+   3  ALLOC P3 112       ok           600    3    700     2     600  14.29  43.59   259
+      |....AAAAAAAAAAAAAAAAAAABBBBBBBBCCCCCCCCCCC......................|
+       A=P2  B=P3  C=P1
+   4  ALLOC P4 426       ok          1100    2    100     1     100   0.00  68.65   433
+      |....AAAAAAAAAAAAAAAAAAABBBBBBBBCCCCCCCCCCCDDDDDDDDDDDDDDDDDDDDDD|
+       A=P2  B=P3  C=P1  D=P4
+---------------------------------------------------------------------------------------
+workload                : Classic fixed partitions
+strategy                : Best Fit
+requests                : 4
+allocated               : 4
+failed                  : 0
+ext_frag_failures       : 0
+success_rate_pct        : 100.0
+avg_utilisation_pct     : 40.43
+peak_utilisation_pct    : 68.65
+avg_external_frag_pct   : 26.19
+max_external_frag_pct   : 57.14
+final_internal_frag_kb  : 433
+avg_internal_frag_kb    : 237.75
+avg_holes               : 2.5
+final_holes             : 1
+final_largest_hole_kb   : 100
+avg_holes_examined      : 3.5
+compactions             : 0
+kb_moved                : 0
+runtime_ms              : 0.094

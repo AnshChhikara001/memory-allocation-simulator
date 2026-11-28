@@ -1,0 +1,21 @@
+Host OS            : Darwin
+Physical memory    : 8192 MB
+Available memory   : 2188 MB  (~74% in use)
+Simulated memory   : 8192 KB  (1 real MB = 1 simulated KB)
+generated 581 events (300 allocations) -> results/system_workload.txt
+
+This machine (8192 MB RAM)  (dynamic, 8192 KB, 300 requests)
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| Strategy  | Alloc | Fail | ExtFail | Success% | AvgUtil% | AvgExt% | IntFrag | AvgHoles | Examined |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+| First Fit |   296 |    4 |       4 |     98.7 |     37.3 |    28.8 |       0 |      5.8 |     3.23 |
+| Best Fit  |   299 |    1 |       1 |     99.7 |     38.6 |    27.2 |       0 |      5.7 |     5.42 |
+| Worst Fit |   292 |    8 |       8 |     97.3 |     36.2 |    48.7 |       0 |      5.9 |     5.59 |
+| Next Fit  |   295 |    5 |       5 |     98.3 |     36.9 |    43.5 |       0 |      6.0 |     1.51 |
++-----------+-------+------+---------+----------+----------+---------+---------+----------+----------+
+Best strategy per metric:
+  - most allocations                    : Best Fit
+  - lowest avg external fragmentation   : Best Fit
+  - highest avg utilisation             : Best Fit
+  - lowest internal fragmentation       : First Fit, Best Fit, Worst Fit, Next Fit
+  - fewest holes examined               : Next Fit

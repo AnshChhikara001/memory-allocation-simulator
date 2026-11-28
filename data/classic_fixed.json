@@ -1,0 +1,12 @@
+{
+  "name": "Classic fixed partitions",
+  "description": "Textbook exercise (Silberschatz, Operating System Concepts): partitions of 100, 500, 200, 300 and 600 KB; processes of 212, 417, 112 and 426 KB arrive in order. Each process takes a whole partition.",
+  "mode": "fixed",
+  "partitions": [100, 500, 200, 300, 600],
+  "processes": [
+    {"pid": "P1", "size": 212},
+    {"pid": "P2", "size": 417},
+    {"pid": "P3", "size": 112},
+    {"pid": "P4", "size": 426}
+  ]
+}

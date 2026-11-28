@@ -1,0 +1,133 @@
+Workload : Dynamic mixed
+Strategy : First Fit
+Mode     : dynamic   Total memory: 2048 KB
+
+step  event              result      addr exam   free holes largest   ext%  util%   int
+---------------------------------------------------------------------------------------
+   1  ALLOC A1 64        ok             0    1   1984     1    1984   0.00   3.12     0
+      |AA..............................................................|
+       A=A1
+   2  ALLOC A2 300       ok            64    1   1684     1    1684   0.00  17.77     0
+      |AABBBBBBBBB.....................................................|
+       A=A1  B=A2
+   3  ALLOC A3 32        ok           364    1   1652     1    1652   0.00  19.34     0
+      |AABBBBBBBBBC....................................................|
+       A=A1  B=A2  C=A3
+   4  ALLOC A4 410       ok           396    1   1242     1    1242   0.00  39.36     0
+      |AABBBBBBBBBCDDDDDDDDDDDDD.......................................|
+       A=A1  B=A2  C=A3  D=A4
+   5  ALLOC A5 96        ok           806    1   1146     1    1146   0.00  44.04     0
+      |AABBBBBBBBBCDDDDDDDDDDDDDEEE....................................|
+       A=A1  B=A2  C=A3  D=A4  E=A5
+   6  ALLOC A6 220       ok           902    1    926     1     926   0.00  54.79     0
+      |AABBBBBBBBBCDDDDDDDDDDDDDEEEFFFFFFF.............................|
+       A=A1  B=A2  C=A3  D=A4  E=A5  F=A6
+   7  ALLOC A7 48        ok          1122    1    878     1     878   0.00  57.13     0
+      |AABBBBBBBBBCDDDDDDDDDDDDDEEEFFFFFFFGG...........................|
+       A=A1  B=A2  C=A3  D=A4  E=A5  F=A6  G=A7
+   8  ALLOC A8 380       ok          1170    1    498     1     498   0.00  75.68     0
+      |AABBBBBBBBBCDDDDDDDDDDDDDEEEFFFFFFFGGHHHHHHHHHHHH...............|
+       A=A1  B=A2  C=A3  D=A4  E=A5  F=A6  G=A7  H=A8
+   9  ALLOC A9 128       ok          1550    1    370     1     370   0.00  81.93     0
+      |AABBBBBBBBBCDDDDDDDDDDDDDEEEFFFFFFFGGHHHHHHHHHHHHIIII...........|
+       A=A1  B=A2  C=A3  D=A4  E=A5  F=A6  G=A7  H=A8  I=A9
+  10  FREE A2            freed         64    0    670     2     370  44.78  67.29     0
+      |AA.........BCCCCCCCCCCCCCDDDEEEEEEEFFGGGGGGGGGGGGHHHH...........|
+       A=A1  B=A3  C=A4  D=A5  E=A6  F=A7  G=A8  H=A9
+  11  FREE A4            freed        396    0   1080     3     410  62.04  47.27     0
+      |AA.........B.............CCCDDDDDDDEEFFFFFFFFFFFFGGGG...........|
+       A=A1  B=A3  C=A5  D=A6  E=A7  F=A8  G=A9
+  12  FREE A6            freed        902    0   1300     4     410  68.46  36.52     0
+      |AA.........B.............CCC.......DDEEEEEEEEEEEEFFFF...........|
+       A=A1  B=A3  C=A5  D=A7  E=A8  F=A9
+  13  FREE A8            freed       1170    0   1680     5     410  75.60  17.97     0
+      |AA.........B.............CCC.......DD............EEEE...........|
+       A=A1  B=A3  C=A5  D=A7  E=A9
+  14  ALLOC B1 100       ok            64    1   1580     5     410  74.05  22.85     0
+      |AABBB......C.............DDD.......EE............FFFF...........|
+       A=A1  B=B1  C=A3  D=A5  E=A7  F=A9
+  15  ALLOC B2 290       ok           396    2   1290     5     380  70.54  37.01     0
+      |AABBB......CDDDDDDDDD....EEE.......FF............GGGG...........|
+       A=A1  B=B1  C=A3  D=B2  E=A5  F=A7  G=A9
+  16  ALLOC B3 60        ok           164    1   1230     5     380  69.11  39.94     0
+      |AABBBCC....DEEEEEEEEE....FFF.......GG............HHHH...........|
+       A=A1  B=B1  C=B3  D=A3  E=B2  F=A5  G=A7  H=A9
+  17  ALLOC B4 200       ok           902    3   1030     5     380  63.11  49.71     0
+      |AABBBCC....DEEEEEEEEE....FFFGGGGGG.HH............IIII...........|
+       A=A1  B=B1  C=B3  D=A3  E=B2  F=A5  G=B4  H=A7  I=A9
+  18  ALLOC B5 150       ok          1170    4    880     5     370  57.95  57.03     0
+      |AABBBCC....DEEEEEEEEE....FFFGGGGGG.HHIIIII.......JJJJ...........|
+       A=A1  B=B1  C=B3  D=A3  E=B2  F=A5  G=B4  H=A7  I=B5  J=A9
+  19  FREE A1            freed          0    0    944     6     370  60.81  53.91     0
+      |..AAABB....CDDDDDDDDD....EEEFFFFFF.GGHHHHH.......IIII...........|
+       A=B1  B=B3  C=A3  D=B2  E=A5  F=B4  G=A7  H=B5  I=A9
+  20  FREE A5            freed        806    0   1040     6     370  64.42  49.22     0
+      |..AAABB....CDDDDDDDDD.......EEEEEE.FFGGGGG.......HHHH...........|
+       A=B1  B=B3  C=A3  D=B2  E=B4  F=A7  G=B5  H=A9
+  21  ALLOC B6 140       ok           224    2    900     5     370  58.89  56.05     0
+      |..AAABBCCCCDEEEEEEEEE.......FFFFFF.GGHHHHH.......IIII...........|
+       A=B1  B=B3  C=B6  D=A3  E=B2  F=B4  G=A7  H=B5  I=A9
+  22  ALLOC B7 350       ok          1678    5    550     5     230  58.18  73.14     0
+      |..AAABBCCCCDEEEEEEEEE.......FFFFFF.GGHHHHH.......IIIIJJJJJJJJJJJ|
+       A=B1  B=B3  C=B6  D=A3  E=B2  F=B4  G=A7  H=B5  I=A9  J=B7
+  23  FREE B2            freed        396    0    840     5     506  39.76  58.98     0
+      |..AAABBCCCCD................EEEEEE.FFGGGGG.......HHHHIIIIIIIIIII|
+       A=B1  B=B3  C=B6  D=A3  E=B4  F=A7  G=B5  H=A9  I=B7
+  24  FREE A9            freed       1550    0    968     5     506  47.73  52.73     0
+      |..AAABBCCCCD................EEEEEE.FFGGGGG...........HHHHHHHHHHH|
+       A=B1  B=B3  C=B6  D=A3  E=B4  F=A7  G=B5  H=B7
+  25  ALLOC B8 260       ok           396    2    708     5     358  49.44  65.43     0
+      |..AAABBCCCCDEEEEEEEE........FFFFFF.GGHHHHH...........IIIIIIIIIII|
+       A=B1  B=B3  C=B6  D=A3  E=B8  F=B4  G=A7  H=B5  I=B7
+  26  ALLOC B9 90        ok           656    2    618     5     358  42.07  69.82     0
+      |..AAABBCCCCDEEEEEEEEFFF.....GGGGGG.HHIIIII...........JJJJJJJJJJJ|
+       A=B1  B=B3  C=B6  D=A3  E=B8  F=B9  G=B4  H=A7  I=B5  J=B7
+  27  ALLOC B10 400      FAIL-ext       -    5    618     5     358  42.07  69.82     0
+      |..AAABBCCCCDEEEEEEEEFFF.....GGGGGG.HHIIIII...........JJJJJJJJJJJ|
+       A=B1  B=B3  C=B6  D=A3  E=B8  F=B9  G=B4  H=A7  I=B5  J=B7
+  28  FREE B4            freed        902    0    818     4     376  54.03  60.06     0
+      |..AAABBCCCCDEEEEEEEEFFF............GGHHHHH...........IIIIIIIIIII|
+       A=B1  B=B3  C=B6  D=A3  E=B8  F=B9  G=A7  H=B5  I=B7
+  29  FREE B1            freed         64    0    918     4     376  59.04  55.18     0
+      |.....AABBBBCDDDDDDDDEEE............FFGGGGG...........HHHHHHHHHHH|
+       A=B3  B=B6  C=A3  D=B8  E=B9  F=A7  G=B5  H=B7
+  30  ALLOC B11 230      ok           746    2    688     4     358  47.97  66.41     0
+      |.....AABBBBCDDDDDDDDEEEFFFFFFF.....GGHHHHH...........IIIIIIIIIII|
+       A=B3  B=B6  C=A3  D=B8  E=B9  F=B11  G=A7  H=B5  I=B7
+  31  ALLOC B12 30       ok             0    1    658     4     358  45.59  67.87     0
+      |A....BBCCCCDEEEEEEEEFFFGGGGGGG.....HHIIIII...........JJJJJJJJJJJ|
+       A=B12  B=B3  C=B6  D=A3  E=B8  F=B9  G=B11  H=A7  I=B5  J=B7
+  32  ALLOC B13 500      FAIL-ext       -    4    658     4     358  45.59  67.87     0
+      |A....BBCCCCDEEEEEEEEFFFGGGGGGG.....HHIIIII...........JJJJJJJJJJJ|
+       A=B12  B=B3  C=B6  D=A3  E=B8  F=B9  G=B11  H=A7  I=B5  J=B7
+  33  FREE B5            freed       1170    0    808     4     508  37.13  60.55     0
+      |A....BBCCCCDEEEEEEEEFFFGGGGGGG.....HH................IIIIIIIIIII|
+       A=B12  B=B3  C=B6  D=A3  E=B8  F=B9  G=B11  H=A7  I=B7
+  34  ALLOC B14 120      ok            30    1    688     4     508  26.16  66.41     0
+      |ABBBB.CCDDDDEFFFFFFFFGGGHHHHHHH.....II................JJJJJJJJJJ|
+       A=B12  B=B14  C=B3  D=B6  E=A3  F=B8  G=B9  H=B11  I=A7  J=B7
+  35  ALLOC B15 310      ok          1170    3    378     4     198  47.62  81.54     0
+      |ABBBB.CCDDDDEFFFFFFFFGGGHHHHHHH.....IIJJJJJJJJJJ......KKKKKKKKKK|
+       A=B12  B=B14  C=B3  D=B6  E=A3  F=B8  G=B9  H=B11  I=A7  J=B15  K=B7
+---------------------------------------------------------------------------------------
+workload                : Dynamic mixed
+strategy                : First Fit
+requests                : 24
+allocated               : 22
+failed                  : 2
+ext_frag_failures       : 2
+success_rate_pct        : 91.67
+avg_utilisation_pct     : 52.68
+peak_utilisation_pct    : 81.93
+avg_external_frag_pct   : 40.35
+max_external_frag_pct   : 75.6
+final_internal_frag_kb  : 0
+avg_internal_frag_kb    : 0.0
+avg_holes               : 3.63
+final_holes             : 4
+final_largest_hole_kb   : 198
+avg_holes_examined      : 1.96
+compactions             : 0
+kb_moved                : 0
+runtime_ms              : 0.931
+failed processes        : B10, B13

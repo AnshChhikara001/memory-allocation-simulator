@@ -1,0 +1,5 @@
+workload,strategy,requests,allocated,failed,ext_frag_failures,success_rate_pct,avg_utilisation_pct,peak_utilisation_pct,avg_external_frag_pct,max_external_frag_pct,final_internal_frag_kb,avg_internal_frag_kb,avg_holes,final_holes,final_largest_hole_kb,avg_holes_examined,compactions,kb_moved,runtime_ms
+Fixed partitions with frees,First Fit,13,12,1,0,92.31,57.09,83.98,25.74,73.33,374,231.18,2.35,0,0,1.23,0,0,0.446
+Fixed partitions with frees,Best Fit,13,12,1,0,92.31,57.09,83.98,25.74,73.33,374,231.18,2.35,0,0,3.38,0,0,0.391
+Fixed partitions with frees,Worst Fit,13,10,3,1,76.92,35.41,47.85,49.56,66.67,1096,856.0,3.47,2,64,4.23,0,0,0.379
+Fixed partitions with frees,Next Fit,13,11,2,0,84.62,48.48,64.94,29.63,73.33,810,554.47,2.71,1,64,1.46,0,0,0.382
